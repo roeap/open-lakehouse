@@ -3,6 +3,8 @@ use mimalloc::MiMalloc;
 use tonic::transport::Server;
 use tracing_subscriber::{layer::SubscriberExt, util::SubscriberInitExt};
 
+mod error;
+mod parser;
 mod server;
 
 #[global_allocator]
