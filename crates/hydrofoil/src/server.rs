@@ -48,17 +48,6 @@ impl FlightSqlServiceImpl {
             .with_information_schema(true);
         let ctx = Arc::new(SessionContext::new_with_config(session_config));
 
-        let testdata = datafusion::test_util::parquet_test_data();
-
-        // register parquet file with the execution context
-        ctx.register_parquet(
-            "alltypes_plain",
-            &format!("{testdata}/alltypes_plain.parquet"),
-            ParquetReadOptions::default(),
-        )
-        .await
-        .map_err(|e| status!("Error registering table", e))?;
-
         self.contexts.insert(uuid.clone(), ctx);
         Ok(uuid)
     }
