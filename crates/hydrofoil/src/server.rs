@@ -41,6 +41,14 @@ pub struct FlightSqlServiceImpl {
 }
 
 impl FlightSqlServiceImpl {
+    pub fn new() -> Self {
+        Self {
+            contexts: Arc::new(DashMap::new()),
+            statements: Arc::new(DashMap::new()),
+            results: Arc::new(DashMap::new()),
+        }
+    }
+
     async fn create_ctx(&self) -> Result<String, Status> {
         let uuid = Uuid::new_v4().hyphenated().to_string();
         let session_config = SessionConfig::from_env()

@@ -1,8 +1,6 @@
 [workspace]
 resolver = "2"
 members = ["crates/*"]
-# members = ["crates/*"]
-# exclude = ["python/client"]
 
 [workspace.package]
 edition = "2024"
@@ -27,7 +25,6 @@ tracing = { version = "0.1", features = ["log"] }
 cloud-client = { path = "../unitycatalog-rs/crates/cloud-client" }
 unitycatalog-common = { path = "../unitycatalog-rs/crates/common", features = [
     "rest-client",
-    "tokio",
     "axum",
 ] }
 
